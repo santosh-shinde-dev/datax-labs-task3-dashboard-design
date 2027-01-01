@@ -1,0 +1,89 @@
+{
+  "name": "Corporate Financial Health & Risk Theme",
+  "dataColors": [
+    "#0F2942",
+    "#0E9AA7",
+    "#1E8449",
+    "#D97706",
+    "#C0392B",
+    "#5B7A9D",
+    "#6C757D",
+    "#2E86AB"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0F2942",
+  "tableAccent": "#0E9AA7",
+  "good": "#1E8449",
+  "neutral": "#D97706",
+  "bad": "#C0392B",
+  "maximum": "#C0392B",
+  "center": "#F39C12",
+  "minimum": "#E8F4F5",
+  "textClasses": {
+    "callout": {
+      "fontSize": 26,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0F2942"
+    },
+    "title": {
+      "fontSize": 13,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0F2942"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0F2942"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#334155"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DCE3EC"
+              }
+            },
+            "radius": 8
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F6F9"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

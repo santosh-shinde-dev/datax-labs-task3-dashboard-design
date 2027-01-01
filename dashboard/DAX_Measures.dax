@@ -1,0 +1,54 @@
+// =========================================================================
+// DataX Labs - Task 3: Corporate Financial Health & Bankruptcy Risk Dashboard
+// Table Name Required: FinancialData (import cleaned_bankruptcy_dashboard.csv)
+// =========================================================================
+
+// 1. Total Companies (Format: Whole Number, comma separator)
+Total Companies = COUNTROWS(FinancialData)
+
+// 2. Bankrupt Companies (Format: Whole Number, comma separator)
+Bankrupt Companies =
+CALCULATE(
+    COUNTROWS(FinancialData),
+    FinancialData[Bankrupt_Flag] = 1
+)
+
+// 3. Healthy Companies (Format: Whole Number, comma separator)
+Healthy Companies =
+CALCULATE(
+    COUNTROWS(FinancialData),
+    FinancialData[Bankrupt_Flag] = 0
+)
+
+// 4. Bankruptcy Rate (Format: Percentage, 2 decimals -> overall: 3.23%)
+Bankruptcy Rate =
+DIVIDE([Bankrupt Companies], [Total Companies], 0)
+
+// 5. Avg Debt Ratio (Format: Percentage, 2 decimals -> overall: 11.32%)
+Avg Debt Ratio = AVERAGE(FinancialData[Debt_Ratio])
+
+// 6. Avg ROA (A) (Format: Percentage, 2 decimals -> overall: 55.86%)
+Avg ROA (A) = AVERAGE(FinancialData[ROA_A])
+
+// 7. Avg Cash to Assets (Format: Percentage, 2 decimals -> overall: 12.41%)
+Avg Cash to Assets = AVERAGE(FinancialData[Cash_to_Assets])
+
+// 8. High & Critical Share of Bankruptcies (Format: Percentage, 2 decimals -> overall: 85.91%)
+High and Critical Share of Bankruptcies =
+DIVIDE(
+    CALCULATE(
+        COUNTROWS(FinancialData),
+        FinancialData[Bankrupt_Flag] = 1,
+        FinancialData[Warning_Signals] >= 2
+    ),
+    [Bankrupt Companies],
+    0
+)
+
+// =========================================================================
+// Required Column Sorting (Data View -> Column tools -> Sort by column)
+//   Debt_Risk_Band    -> Sort by Debt_Band_Sort
+//   ROA_Quartile      -> Sort by ROA_Quartile_Sort
+//   Cash_Cushion_Band -> Sort by Cash_Band_Sort
+//   Risk_Tier         -> Sort by Risk_Tier_Sort
+// =========================================================================
